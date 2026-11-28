@@ -1,65 +1,62 @@
 # Learnify BD
 
-A responsive Bengali-first course discovery and affiliate directory with a premium dark visual theme.
+A responsive Bengali-first course discovery and affiliate directory.
 
-## Current website
-- `index.html` — responsive home page, course discovery, search, category filters, sorting, FAQ, About, Contact placeholder, and affiliate disclosure.
-- `courses.json` — course catalogue data.
+## Website files
+- `index.html` — public course directory, search, category filters and sorting.
+- `courses.json` — course catalogue. Keep your course entries here.
+- `admin.html` — protected analytics dashboard (open at `/admin.html`).
+- `worker.js` — Cloudflare Worker API for affiliate redirects, click tracking and admin authentication.
+- `schema.sql` — D1 database schema for click events.
+- `wrangler.jsonc` — Cloudflare Worker + static asset configuration.
 
-## Add or edit courses
-Edit `courses.json`. Each course can include:
+## Add courses later
+Add course records to `courses.json`. Use a stable unique `id` for every course; do not change it after publishing because analytics are grouped by this ID.
 
-| Field | Purpose |
-|---|---|
-| `title` | Course title |
-| `category` | Category name used by category filters |
-| `description` | Short course summary |
-| `price` | Verified display price (optional) |
-| `emoji` | Visual marker when no image is supplied |
-| `imageUrl` | Course thumbnail URL (optional) |
-| `badge` | Optional card label |
-| `tags` | Search keywords |
-| `featured` | Set `true` to prioritize in Featured sorting |
-| `isNew` | Optional new-course label |
-| `createdAt` | ISO date string used by newest-first sorting |
-| `popularity` | Optional manually curated popularity score |
-| `clicks` | Reserved for real click analytics integration |
-| `affiliateUrl` | Approved affiliate tracking URL |
-
-Example:
+Example structure (replace all example values with verified information):
 
 ```json
 [
   {
-    "title": "Example course",
-    "category": "Design",
-    "description": "A short verified course description.",
+    "id": "example-course-001",
+    "title": "Example course title",
+    "category": "Academic",
+    "description": "A short, accurate course description.",
     "price": "৳১,৫০০",
-    "emoji": "🎨",
+    "emoji": "📘",
+    "imageUrl": "",
     "badge": "FEATURED",
+    "tags": ["beginner", "academic"],
     "featured": true,
     "isNew": false,
-    "tags": ["design", "beginner"],
-    "affiliateUrl": "https://example.com/approved-affiliate-link"
+    "createdAt": "2026-11-28",
+    "affiliateUrl": "https://example.com/your-approved-affiliate-link",
+    "promoCode": ""
   }
 ]
 ```
 
-Only publish verified course details and valid affiliate URLs. Do not imply Learnify BD is the official Ten Minute School website. Keep the affiliate disclosure visible. Do not add invented click counts or popularity claims.
+Supported optional fields include `price`, `emoji`, `imageUrl`, `badge`, `tags`, `featured`, `isNew`, `createdAt`, and `promoCode`. Only publish verified course details, approved affiliate URLs and valid promo codes. Do not publish invented click counts or popularity values. Popularity in the Admin Panel is based on recorded Enroll clicks.
 
-## Cloudflare Pages deployment
-This is a plain static HTML website and does not require a framework build step:
-- Production branch: `main`
-- Build command: leave blank
-- Build output directory: `.` (the repository root; use `.` if the dashboard requires a value)
-- Root directory: leave blank unless the website is moved into a subfolder
+## Cloudflare setup required before analytics is live
 
-When connected through Git integration, pushes to the production branch should trigger a new deployment.
+The source code is prepared, but the live analytics service requires one-time Cloudflare configuration:
 
-## Planned backend (not implemented yet)
-- Cloudflare Pages Functions for click tracking and protected admin APIs
-- Cloudflare D1 for click records and dashboard statistics
-- Cloudflare encrypted Secret for the Admin Key
-- Admin dashboard with 1-hour, 24-hour, today, and lifetime click totals; course-wise clicks; popular courses; and recent click timestamps
+1. Deploy this repository as a Cloudflare Worker using the committed `wrangler.jsonc` (Worker name: `learnify-bd`).
+2. Create a Cloudflare D1 database for Learnify BD.
+3. Run `schema.sql` against that database.
+4. Add a D1 binding named `DB` to the Worker and put its real database ID in `wrangler.jsonc` under `d1_databases` before the next Git-based deployment.
+5. Add an encrypted Worker Secret named `ADMIN_KEY`. Never put the Admin Key in this repository or in browser code.
+6. Deploy and verify `/api/health`, `/admin.html`, login, a test Enroll click and the resulting statistics.
 
-The admin panel and click tracking must not be considered active until the backend, D1 binding, and secret are configured and tested.
+Until D1 and `ADMIN_KEY` are configured, the public site can still redirect visitors to valid affiliate URLs, but Admin login/statistics will not be operational.
+
+## Analytics and privacy
+- A click is recorded when a visitor follows a course Enroll link through `/api/go/{course-id}`.
+- Page views are not counted.
+- The click table stores course ID, course title and timestamp; it does not store raw IP addresses.
+- The dashboard reports the last hour, last 24 hours, today in Asia/Dhaka, lifetime totals, course totals and recent click times.
+- Affiliate redirects are preserved even if analytics temporarily fails.
+
+## Affiliate disclosure
+Learnify BD is an independent course discovery site and is not the official website of any course provider. Some links may be affiliate links. Verify current prices, discounts and terms on the provider's website before purchase.
