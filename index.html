@@ -35,6 +35,10 @@
     </div>
     <div class="stats" aria-label="Learnify BD statistics"><div class="stat"><strong id="courseCount">০</strong><span>কোর্সের সংগ্রহ</span></div><div class="stat"><strong id="categoryCount">০</strong><span>ক্যাটাগরি</span></div><div class="stat"><strong>২৪/৭</strong><span>যেকোনো সময় ব্রাউজ</span></div></div>
     <div class="feature-strip"><article class="feature"><span class="feature-icon">🔎</span><h3>সহজে খুঁজে নাও</h3><p>নাম, বিষয় বা ক্যাটাগরি দিয়ে কোর্স খুঁজে নাও।</p></article><article class="feature"><span class="feature-icon">🧭</span><h3>বেছে নাও নিজের মতো</h3><p>তোমার লক্ষ্য অনুযায়ী বিভিন্ন কোর্স এক জায়গায় দেখো।</p></article><article class="feature"><span class="feature-icon">🔗</span><h3>মূল প্ল্যাটফর্মে যাও</h3><p>ভর্তি বা কেনাকাটার আগে মূল কোর্স প্রদানকারীর তথ্য যাচাই করো।</p></article></div>
+    <section id="top-selling" class="top-selling-section">
+      <div class="section-head"><div><h2>টপ সেলিং প্রোডাক্টসমূহ</h2><p>জনপ্রিয় ও নির্বাচিত কোর্সগুলো এক জায়গায়।</p></div></div>
+      <div class="course-grid" id="topSellingGrid" aria-live="polite"></div>
+    </section>
     <section id="courses">
       <div class="section-head"><div><h2>তোমার পছন্দের কোর্স খুঁজে নাও</h2><p>বেছে নাও, বিস্তারিত জানো, তারপর শেখা শুরু করো।</p></div></div>
       <div class="tools"><label class="searchbox"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="কোর্সের নাম বা বিষয় লিখে খুঁজুন..." aria-label="কোর্স খুঁজুন"></label><select id="sort" aria-label="কোর্স সাজান"><option value="featured">Featured first</option><option value="newest">নতুন আগে</option><option value="popular">জনপ্রিয় আগে</option><option value="price-low">দাম: কম থেকে বেশি</option><option value="name">নাম অনুযায়ী</option></select></div>
@@ -54,6 +58,19 @@ const grid=document.getElementById('courseGrid'),search=document.getElementById(
 let courses=[],active='all';
 const bn=n=>new Intl.NumberFormat('bn-BD').format(n);
 const numericPrice=value=>{if(typeof value==='number')return value;const parsed=Number(String(value||'').replace(/[^\d.]/g,''));return Number.isFinite(parsed)?parsed:Number.POSITIVE_INFINITY;};
+function makeCourseCard(c){
+ const el=document.createElement('article');el.className='course';
+ const art=document.createElement('div');art.className='course-art';
+ if(c.imageUrl){const img=document.createElement('img');img.src=c.imageUrl;img.alt=c.title||'Course image';img.loading='lazy';img.onerror=()=>{img.remove();art.textContent=c.emoji||'📘';};art.append(img);}else{art.textContent=c.emoji||'📘';}
+ const body=document.createElement('div');body.className='course-body';
+ const meta=document.createElement('div');meta.className='course-meta';const category=document.createElement('span');category.textContent=c.category||'অন্যান্য';const badge=document.createElement('span');badge.textContent=c.badge||(c.isNew?'NEW':c.featured?'FEATURED':'COURSE');meta.append(category,badge);
+ const h=document.createElement('h3');h.textContent=c.title||'নাম দেওয়া হয়নি';
+ const p=document.createElement('p');p.textContent=c.description||'কোর্সের বিস্তারিত তথ্য শিগগিরই যুক্ত হবে।';
+ const foot=document.createElement('div');foot.className='course-foot';const price=document.createElement('span');price.className='price';price.textContent=c.price||'বিস্তারিত দেখুন';
+ const a=document.createElement('a');a.className='enroll';a.textContent='কোর্সে ভর্তি হও ↗';const courseKey=c.id||c.slug||c.title||'';a.href=(c.affiliateUrl&&courseKey)?'/api/go/'+encodeURIComponent(courseKey):'#';a.target='_blank';a.rel='sponsored noopener noreferrer';
+ if(!c.affiliateUrl){a.removeAttribute('target');a.textContent='শিগগিরই আসছে';a.style.opacity='.55';a.style.pointerEvents='none';}
+ foot.append(price,a);body.append(meta,h,p,foot);el.append(art,body);return el;
+}
 function render(){
  const q=search.value.trim().toLowerCase();
  let list=courses.filter(c=>(active==='all'||c.category===active)&&[c.title,c.description,c.category,...(c.tags||[])].join(' ').toLowerCase().includes(q));
@@ -64,21 +81,15 @@ function render(){
  if(sort.value==='featured')list.sort((a,b)=>Number(Boolean(b.featured))-Number(Boolean(a.featured)));
  document.getElementById('courseCount').textContent=bn(courses.length);
  document.getElementById('categoryCount').textContent=bn(new Set(courses.map(c=>c.category).filter(Boolean)).size);
+ const topGrid=document.getElementById('topSellingGrid');
+ const topSection=document.getElementById('top-selling');
+ const topList=courses.filter(c=>c.segment==='top-selling');
+ topGrid.innerHTML='';
+ topList.forEach(c=>topGrid.append(makeCourseCard(c)));
+ topSection.classList.toggle('hidden',topList.length===0);
  grid.innerHTML='';
  if(!list.length){grid.innerHTML='<div class="empty"><strong>'+(courses.length?'কোনো কোর্স পাওয়া যায়নি':'কোর্স যোগ করা হচ্ছে')+'</strong>'+(courses.length?'অন্য নামে খুঁজে দেখো অথবা ফিল্টার পরিবর্তন করো।':'শিগগিরই এখানে নির্বাচিত কোর্সগুলো দেখা যাবে।')+'</div>';return;}
- list.forEach(c=>{
-  const el=document.createElement('article');el.className='course';
-  const art=document.createElement('div');art.className='course-art';
-  if(c.imageUrl){const img=document.createElement('img');img.src=c.imageUrl;img.alt=c.title||'Course image';img.loading='lazy';img.onerror=()=>{img.remove();art.textContent=c.emoji||'📘';};art.append(img);}else{art.textContent=c.emoji||'📘';}
-  const body=document.createElement('div');body.className='course-body';
-  const meta=document.createElement('div');meta.className='course-meta';const category=document.createElement('span');category.textContent=c.category||'অন্যান্য';const badge=document.createElement('span');badge.textContent=c.badge||(c.isNew?'NEW':c.featured?'FEATURED':'COURSE');meta.append(category,badge);
-  const h=document.createElement('h3');h.textContent=c.title||'নাম দেওয়া হয়নি';
-  const p=document.createElement('p');p.textContent=c.description||'কোর্সের বিস্তারিত তথ্য শিগগিরই যুক্ত হবে।';
-  const foot=document.createElement('div');foot.className='course-foot';const price=document.createElement('span');price.className='price';price.textContent=c.price||'বিস্তারিত দেখুন';
-  const a=document.createElement('a');a.className='enroll';a.textContent='কোর্সে ভর্তি হও ↗';const courseKey=c.id||c.slug||c.title||'';a.href=(c.affiliateUrl&&courseKey)?'/api/go/'+encodeURIComponent(courseKey):'#';a.target='_blank';a.rel='sponsored noopener noreferrer';
-  if(!c.affiliateUrl){a.removeAttribute('target');a.textContent='শিগগিরই আসছে';a.style.opacity='.55';a.style.pointerEvents='none';}
-  foot.append(price,a);body.append(meta,h,p,foot);el.append(art,body);grid.append(el);
- });
+ list.forEach(c=>grid.append(makeCourseCard(c)));
 }
 function categories(){
  const values=['all',...new Set(courses.map(c=>c.category).filter(Boolean))];chips.innerHTML='';
