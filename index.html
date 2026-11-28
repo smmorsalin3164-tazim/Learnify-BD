@@ -86,7 +86,7 @@ function render(){
  const topList=courses.filter(c=>c.segment==='top-selling');
  topGrid.innerHTML='';
  topList.forEach(c=>topGrid.append(makeCourseCard(c)));
- topSection.classList.toggle('hidden',topList.length===0);
+ topSection.hidden=topList.length===0;
  grid.innerHTML='';
  if(!list.length){grid.innerHTML='<div class="empty"><strong>'+(courses.length?'কোনো কোর্স পাওয়া যায়নি':'কোর্স যোগ করা হচ্ছে')+'</strong>'+(courses.length?'অন্য নামে খুঁজে দেখো অথবা ফিল্টার পরিবর্তন করো।':'শিগগিরই এখানে নির্বাচিত কোর্সগুলো দেখা যাবে।')+'</div>';return;}
  list.forEach(c=>grid.append(makeCourseCard(c)));
