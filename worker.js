@@ -73,7 +73,7 @@ async function handleApi(request, env) {
   const path = url.pathname;
 
   if (path === "/api/health" && request.method === "GET") {
-    return json({ ok: true, database: Boolean(env.DB), adminSecret: Boolean(env.ADMIN_KEY) });
+    return json({ ok: true, database: Boolean(env.DB) });
   }
 
   if (path.startsWith("/api/") && !sameOrigin(request)) return json({ error: "Invalid origin" }, 403);
