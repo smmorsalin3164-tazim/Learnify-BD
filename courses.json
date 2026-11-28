@@ -20,5 +20,47 @@
     "createdAt": "2026-11-28",
     "affiliateUrl": "https://10ms.io/fXuHFP",
     "promoCode": ""
+  },
+  {
+    "id": "free-live-class-class-6-9",
+    "title": "৬ষ্ঠ–৯ম শ্রেণির ফ্রি লাইভ ক্লাস",
+    "category": "K-12",
+    "segment": "bounty",
+    "description": "৬ষ্ঠ থেকে ৯ম শ্রেণির শিক্ষার্থীদের জন্য 10 Minute School-এর ফ্রি লাইভ ক্লাসে এনরোল করো।",
+    "price": "সম্পূর্ণ ফ্রি",
+    "emoji": "🎓",
+    "badge": "ফ্রি লাইভ ক্লাস",
+    "tags": [
+      "৬ষ্ঠ শ্রেণি",
+      "৭ম শ্রেণি",
+      "৮ম শ্রেণি",
+      "৯ম শ্রেণি",
+      "ফ্রি ক্লাস"
+    ],
+    "featured": true,
+    "isNew": false,
+    "createdAt": "2026-11-28",
+    "affiliateUrl": "https://10ms.io/SXuHBR",
+    "promoCode": ""
+  },
+  {
+    "id": "hsc-26-free-live-class",
+    "title": "HSC 26 ব্যাচের ফ্রি লাইভ ক্লাস",
+    "category": "K-12",
+    "segment": "bounty",
+    "description": "HSC 26 ব্যাচের শিক্ষার্থীদের জন্য 10 Minute School-এর ফ্রি লাইভ ক্লাসে এনরোল করো।",
+    "price": "সম্পূর্ণ ফ্রি",
+    "emoji": "📚",
+    "badge": "ফ্রি লাইভ ক্লাস",
+    "tags": [
+      "HSC 26",
+      "এইচএসসি",
+      "ফ্রি লাইভ ক্লাস"
+    ],
+    "featured": true,
+    "isNew": false,
+    "createdAt": "2026-11-28",
+    "affiliateUrl": "https://10ms.io/2XuHVM",
+    "promoCode": ""
   }
 ]
