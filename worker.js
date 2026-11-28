@@ -91,7 +91,8 @@ async function handleApi(request, env) {
     let destination;
     try { destination = new URL(course.affiliateUrl); } catch { return json({ error: "Invalid affiliate URL" }, 400); }
     if (destination.protocol !== "https:" && destination.protocol !== "http:") return json({ error: "Unsupported affiliate URL" }, 400);
-    try { await recordClick(env, course); } catch (error) { return json({ error: "Click tracking is temporarily unavailable", detail: env.DB ? "Database write failed" : "Database is not configured" }, 503); }
+    // Never block a valid affiliate visit if analytics is temporarily unavailable.
+    try { if (env.DB) await recordClick(env, course); } catch { /* Best-effort analytics; preserve the affiliate redirect. */ }
     return Response.redirect(destination.toString(), 302);
   }
 
