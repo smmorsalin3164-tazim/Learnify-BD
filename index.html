@@ -75,7 +75,7 @@ function render(){
   const h=document.createElement('h3');h.textContent=c.title||'নাম দেওয়া হয়নি';
   const p=document.createElement('p');p.textContent=c.description||'কোর্সের বিস্তারিত তথ্য শিগগিরই যুক্ত হবে।';
   const foot=document.createElement('div');foot.className='course-foot';const price=document.createElement('span');price.className='price';price.textContent=c.price||'বিস্তারিত দেখুন';
-  const a=document.createElement('a');a.className='enroll';a.textContent='কোর্সে ভর্তি হও ↗';a.href=c.affiliateUrl||'#';a.target='_blank';a.rel='sponsored noopener noreferrer';
+  const a=document.createElement('a');a.className='enroll';a.textContent='কোর্সে ভর্তি হও ↗';const courseKey=c.id||c.slug||c.title||'';a.href=(c.affiliateUrl&&courseKey)?'/api/go/'+encodeURIComponent(courseKey):'#';a.target='_blank';a.rel='sponsored noopener noreferrer';
   if(!c.affiliateUrl){a.removeAttribute('target');a.textContent='শিগগিরই আসছে';a.style.opacity='.55';a.style.pointerEvents='none';}
   foot.append(price,a);body.append(meta,h,p,foot);el.append(art,body);grid.append(el);
  });
