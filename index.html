@@ -161,7 +161,9 @@
     .important-note strong{display:block;margin-bottom:8px;color:#a5f0d8;font-size:18px;font-weight:800}
     @media(max-width:760px){.important-note{margin:20px 0 28px;padding:17px 16px;font-size:13px}.important-note strong{font-size:16px;margin-bottom:6px}}
 
-  </style>
+  
+    .course-group-heading{grid-column:1/-1;margin:24px 0 2px;padding:12px 15px;border-left:4px solid #75e0c0;border-radius:10px;background:rgba(117,224,192,.12);color:#c9f8e7;font-size:17px;font-weight:800;line-height:1.5}
+</style>
 </head>
 <body>
 <header><div class="wrap nav"><a class="logo" href="#home" aria-label="Learnify BD home">learnify<span>.</span>bd</a><nav class="navlinks" aria-label="প্রধান নেভিগেশন"><a href="#home">হোম</a><a href="#courses">সব কোর্স</a><a href="#categories">ক্যাটাগরি</a><a href="#faq">FAQ</a><a href="#contact">যোগাযোগ</a></nav><a class="nav-cta" href="#courses">কোর্স খুঁজুন ↗</a></div></header>
@@ -302,7 +304,12 @@ function render(){
  allToggle.textContent=allExpanded?'Close ↑':'Show All ↓';
  allToggle.setAttribute('aria-expanded',String(allExpanded));
  if(!list.length){grid.innerHTML='<div class="empty"><strong>'+(courses.length?'কোনো কোর্স পাওয়া যায়নি':'কোর্স যোগ করা হচ্ছে')+'</strong>'+(courses.length?'অন্য নামে খুঁজে দেখো অথবা ফিল্টার পরিবর্তন করো।':'শিগগিরই এখানে নির্বাচিত কোর্সগুলো দেখা যাবে।')+'</div>';return;}
- visibleAll.forEach(c=>grid.append(makeCourseCard(c)));
+ let lastGroup=null;
+ visibleAll.forEach(c=>{
+  if(c.groupTitle&&c.groupTitle!==lastGroup){const heading=document.createElement('h3');heading.className='course-group-heading';heading.textContent=c.groupTitle;grid.append(heading);}
+  lastGroup=c.groupTitle||null;
+  grid.append(makeCourseCard(c));
+ });
 }
 function categories(){
  const values=['all',...CATEGORY_OPTIONS];chips.innerHTML='';
