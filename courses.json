@@ -5,9 +5,9 @@
     "category": "K-12",
     "segment": "top-selling",
     "description": "বিজ্ঞান বিভাগের ক্লাস ৯ ও ক্লাস ১০-এর ১১টি বিষয়ের প্রস্তুতি ও শেষ মুহূর্তের প্রস্তুতির কোর্স।",
-    "price": "প্রোমো কোডে বিশেষ ছাড়",
+    "price": "৳19,500",
     "emoji": "🧪",
-    "badge": "বিশেষ ছাড়",
+    "badge": "টপ সেলিং",
     "tags": [
       "ক্লাস ৯",
       "ক্লাস ১০",
@@ -17,9 +17,191 @@
     ],
     "featured": true,
     "isNew": false,
-    "createdAt": "2026-11-28",
-    "affiliateUrl": "https://10ms.io/DXuH8L",
+    "createdAt": "2026-12-06",
+    "affiliateUrl": "https://10ms.io/9Xb1tw",
     "promoCode": "ob2sci28"
+  },
+  {
+    "id": "11-subject-preparation-class-10",
+    "title": "১১টি বিষয়ের প্রস্তুতি - ক্লাস ১০",
+    "category": "K-12",
+    "segment": "top-selling",
+    "description": "ক্লাস ১০-এর ১১টি বিষয়ের প্রস্তুতি কোর্স।",
+    "price": "৳16,500",
+    "emoji": "📚",
+    "badge": "টপ সেলিং",
+    "tags": [
+      "ক্লাস ১০",
+      "১১টি বিষয়",
+      "SSC"
+    ],
+    "featured": true,
+    "isNew": false,
+    "createdAt": "2026-12-06",
+    "affiliateUrl": "https://10ms.io/3Xb1pa",
+    "promoCode": "ob1sci28"
+  },
+  {
+    "id": "6-subject-preparation-class-10",
+    "title": "৬টি বিষয়ের প্রস্তুতি - ক্লাস ১০",
+    "category": "K-12",
+    "segment": "top-selling",
+    "description": "ক্লাস ১০-এর ৬টি বিষয়ের প্রস্তুতি কোর্স।",
+    "price": "৳10,000",
+    "emoji": "📖",
+    "badge": "টপ সেলিং",
+    "tags": [
+      "ক্লাস ১০",
+      "৬টি বিষয়",
+      "SSC"
+    ],
+    "featured": true,
+    "isNew": false,
+    "createdAt": "2026-12-06",
+    "affiliateUrl": "https://10ms.io/DXb1hw",
+    "promoCode": "obsci28"
+  },
+  {
+    "id": "class-8-annual-scholarship-exam-preparation-2026",
+    "title": "অষ্টম শ্রেণি - বার্ষিক ও বৃত্তি পরীক্ষা প্রস্তুতি ২০২৬",
+    "category": "K-12",
+    "segment": "top-selling",
+    "description": "অষ্টম শ্রেণির বার্ষিক ও বৃত্তি পরীক্ষা ২০২৬-এর প্রস্তুতি কোর্স।",
+    "price": "মূল্য জানতে কোর্স দেখুন",
+    "emoji": "🎓",
+    "badge": "টপ সেলিং",
+    "tags": [
+      "অষ্টম শ্রেণি",
+      "বার্ষিক পরীক্ষা",
+      "বৃত্তি পরীক্ষা",
+      "২০২৬"
+    ],
+    "featured": true,
+    "isNew": false,
+    "createdAt": "2026-12-06",
+    "affiliateUrl": "https://10ms.io/RXb1V2",
+    "promoCode": "ob26opp"
+  },
+  {
+    "id": "class-7-annual-exam-preparation-2026",
+    "title": "সপ্তম শ্রেণি - বার্ষিক পরীক্ষা প্রস্তুতি ২০২৬",
+    "category": "K-12",
+    "segment": "top-selling",
+    "description": "সপ্তম শ্রেণির বার্ষিক পরীক্ষা ২০২৬-এর প্রস্তুতি কোর্স।",
+    "price": "মূল্য জানতে কোর্স দেখুন",
+    "emoji": "📝",
+    "badge": "টপ সেলিং",
+    "tags": [
+      "সপ্তম শ্রেণি",
+      "বার্ষিক পরীক্ষা",
+      "২০২৬"
+    ],
+    "featured": true,
+    "isNew": false,
+    "createdAt": "2026-12-06",
+    "affiliateUrl": "https://10ms.io/3Xb0qH",
+    "promoCode": "ob26opp"
+  },
+  {
+    "id": "class-6-annual-exam-preparation-2026",
+    "title": "ষষ্ঠ শ্রেণি - বার্ষিক পরীক্ষা প্রস্তুতি ২০২৬",
+    "category": "K-12",
+    "segment": "top-selling",
+    "description": "ষষ্ঠ শ্রেণির বার্ষিক পরীক্ষা ২০২৬-এর প্রস্তুতি কোর্স।",
+    "price": "মূল্য জানতে কোর্স দেখুন",
+    "emoji": "📘",
+    "badge": "টপ সেলিং",
+    "tags": [
+      "ষষ্ঠ শ্রেণি",
+      "বার্ষিক পরীক্ষা",
+      "২০২৬"
+    ],
+    "featured": true,
+    "isNew": false,
+    "createdAt": "2026-12-06",
+    "affiliateUrl": "https://10ms.io/GXb0iU",
+    "promoCode": "ob26opp"
+  },
+  {
+    "id": "ielts-course-by-munzereen-shahid",
+    "title": "IELTS Course by Munzereen Shahid",
+    "category": "IELTS",
+    "segment": "top-selling",
+    "description": "Munzereen Shahid-এর IELTS প্রস্তুতি কোর্স।",
+    "price": "মূল্য জানতে কোর্স দেখুন",
+    "emoji": "🌍",
+    "badge": "টপ সেলিং",
+    "tags": [
+      "IELTS",
+      "English",
+      "বিদেশে পড়াশোনা"
+    ],
+    "featured": true,
+    "isNew": false,
+    "createdAt": "2026-12-06",
+    "affiliateUrl": "https://10ms.io/cXb0kS",
+    "promoCode": ""
+  },
+  {
+    "id": "ghore-boshe-spoken-english",
+    "title": "ঘরে বসে Spoken English",
+    "category": "Language",
+    "segment": "top-selling",
+    "description": "ঘরে বসে Spoken English শেখার কোর্স।",
+    "price": "মূল্য জানতে কোর্স দেখুন",
+    "emoji": "🗣️",
+    "badge": "টপ সেলিং",
+    "tags": [
+      "Spoken English",
+      "English",
+      "ভাষা শিক্ষা"
+    ],
+    "featured": true,
+    "isNew": false,
+    "createdAt": "2026-12-06",
+    "affiliateUrl": "https://10ms.io/7Xb0Tz",
+    "promoCode": "affgbse1690"
+  },
+  {
+    "id": "ssc-27-science-smp",
+    "title": "SSC 27 বিজ্ঞান বিভাগ + SMP",
+    "category": "K-12",
+    "segment": "top-selling",
+    "description": "SSC 27 বিজ্ঞান বিভাগের SMP-সহ প্রস্তুতি কোর্স।",
+    "price": "৳9,100",
+    "emoji": "🔬",
+    "badge": "টপ সেলিং",
+    "tags": [
+      "SSC 27",
+      "বিজ্ঞান বিভাগ",
+      "SMP"
+    ],
+    "featured": true,
+    "isNew": false,
+    "createdAt": "2026-12-06",
+    "affiliateUrl": "https://10ms.io/hXb0Ll",
+    "promoCode": ""
+  },
+  {
+    "id": "ssc-27-science-bei-smp",
+    "title": "SSC 27 বিজ্ঞান বিভাগ + BEI + SMP",
+    "category": "K-12",
+    "segment": "top-selling",
+    "description": "SSC 27 বিজ্ঞান বিভাগের BEI ও SMP-সহ প্রস্তুতি কোর্স।",
+    "price": "৳13,000",
+    "emoji": "🧬",
+    "badge": "টপ সেলিং",
+    "tags": [
+      "SSC 27",
+      "বিজ্ঞান বিভাগ",
+      "BEI",
+      "SMP"
+    ],
+    "featured": true,
+    "isNew": false,
+    "createdAt": "2026-12-06",
+    "affiliateUrl": "https://10ms.io/qXb0JP",
+    "promoCode": ""
   },
   {
     "id": "free-live-class-class-6-9",
