@@ -250,7 +250,7 @@ function render(){
  document.getElementById('bounty-courses').hidden=bountyList.length===0;
  const topGrid=document.getElementById('topSellingGrid');
  const topSection=document.getElementById('top-selling');
- const topList=courses.filter(c=>c.segment==='top-selling');
+ const topList=courses.filter(c=>c.segment==='top-selling'&&[c.title,c.description,c.category,...(c.tags||[])].join(' ').toLowerCase().includes(q));
  topGrid.innerHTML='';
  const visibleTop=topExpanded?topList:topList.slice(0,2);
  visibleTop.forEach(c=>topGrid.append(makeCourseCard(c)));
