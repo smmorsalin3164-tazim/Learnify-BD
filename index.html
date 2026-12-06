@@ -113,6 +113,10 @@
   
     .course-discovery{padding:18px 20px 16px;margin:0 0 24px;border:1px solid rgba(139,156,255,.35);border-radius:18px;background:linear-gradient(135deg,rgba(139,156,255,.13),rgba(17,28,46,.92));box-shadow:0 12px 32px rgba(0,0,0,.14)}.discovery-title h2{font:700 21px Manrope,"Hind Siliguri",sans-serif;margin:0 0 2px}.discovery-title p{color:var(--muted);font-size:13px;margin:0 0 12px}.course-discovery .tools{margin:0 0 10px}.course-discovery .searchbox input{height:48px;border-color:rgba(139,156,255,.45);background:#0c1729;font-size:15px}.course-discovery .searchbox span{top:8px;font-size:24px}.course-discovery .tools select{min-height:48px}.course-discovery .filter-row{margin:0}.show-all-btn{border:1px solid rgba(139,156,255,.5);background:rgba(139,156,255,.14);color:#e2e6ff;border-radius:10px;padding:9px 15px;font-weight:700;white-space:nowrap;cursor:pointer}.show-all-btn:hover{background:rgba(139,156,255,.25)}.class-art{background:linear-gradient(135deg,#173b62,#286b79)!important;padding:12px}.class-art-label{width:100%;height:100%;min-height:110px;border:1px solid rgba(255,255,255,.28);border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:radial-gradient(circle at 50% 0%,rgba(255,255,255,.18),transparent 65%);gap:4px}.class-art-label strong{font:800 clamp(19px,3vw,30px) Manrope,sans-serif;letter-spacing:1px;color:#fff}.class-art-label span{font:700 10px Manrope,sans-serif;letter-spacing:.7px;color:#b8f3e5}
     @media(max-width:760px){.course-discovery{padding:14px 12px;margin-bottom:15px}.discovery-title h2{font-size:19px}.course-discovery .searchbox{flex-basis:100%}.course-discovery .tools select{min-width:0}.course-discovery .filter-row{display:block}.course-discovery .chips{margin-bottom:3px}.top-selling-section .section-head,.top-selling-section .section-head>div,#courses .section-head,#courses .section-head>div{display:flex;align-items:center;justify-content:space-between;gap:8px}.show-all-btn{font-size:12px;padding:8px 10px}.class-art{padding:7px}.class-art-label{min-height:100px}.class-art-label strong{font-size:18px}.class-art-label span{font-size:8px;letter-spacing:.3px}}
+  
+    .course-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.course-art{height:112px;font-size:34px}.course-body{padding:12px}.course h3{font-size:16px;line-height:1.3;margin:8px 0 5px}.course p{font-size:12px;line-height:1.45;margin:0 0 10px;min-height:34px}.course-meta{font-size:10px;gap:6px}.course-foot{padding-top:9px;gap:6px;flex-wrap:wrap}.price{font-size:13px}.enroll{font-size:11px;padding:6px 9px;border-radius:8px}.show-all-btn{font-size:12px;padding:7px 11px}
+    @media(max-width:760px){.course-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.course-art{height:92px}.course-body{padding:9px}.course h3{font-size:14px;line-height:1.28;margin:6px 0 4px}.course p{font-size:11px;min-height:30px;margin-bottom:8px}.course-meta{font-size:9px}.course-foot{padding-top:7px;gap:5px}.price{font-size:12px}.enroll{font-size:10px;padding:5px 7px}.show-all-btn{font-size:11px;padding:6px 9px}.class-art{padding:6px}.class-art-label{min-height:80px}.class-art-label strong{font-size:16px}.class-art-label span{font-size:7px}}
+    @media(max-width:380px){.course-grid{gap:7px}.course-body{padding:8px}.course h3{font-size:13px}.course-foot{align-items:flex-start;flex-direction:column}.enroll{width:100%;text-align:center}}
   </style>
 </head>
 <body>
@@ -129,10 +133,6 @@
       <div class="discovery-title"><div><h2>কোর্স খুঁজুন</h2><p>নাম, বিষয় বা ক্যাটাগরি লিখে সহজেই খুঁজে নাও।</p></div></div>
             <div class="tools"><label class="searchbox"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="কোর্সের নাম বা বিষয় লিখে খুঁজুন..." aria-label="কোর্স খুঁজুন"></label><select id="sort" aria-label="কোর্স সাজান"><option value="featured">Featured first</option><option value="newest">নতুন আগে</option><option value="popular">জনপ্রিয় আগে</option><option value="price-low">দাম: কম থেকে বেশি</option><option value="name">নাম অনুযায়ী</option></select></div>
       <div class="filter-row"><div class="chips" id="categories" aria-label="ক্যাটাগরি ফিল্টার"><button class="chip active" data-category="all" type="button">সব কোর্স</button></div><button class="clear-btn" id="clearFilters" type="button">ফিল্টার মুছুন ↺</button></div>
-    </section>
-    <section id="top-selling" class="top-selling-section">
-      <div class="section-head"><div><h2>🔥 টপ সেলিং প্রোডাক্ট</h2><p>জনপ্রিয় কোর্সগুলো এক জায়গায়—পছন্দেরটি বেছে নাও।</p></div><button class="show-all-btn" id="topSellingToggle" type="button" aria-expanded="false">Show All ↓</button></div>
-      <div class="course-grid" id="topSellingGrid" aria-live="polite"></div>
     </section>
     <section id="bounty-courses" class="bounty-section">
       <div class="bounty-header">
@@ -152,7 +152,7 @@
       <div id="bountyGrid" hidden aria-hidden="true"></div>
     </section>
     <section id="courses">
-      <div class="section-head"><div><h2>সব কোর্স</h2><p>আরও কোর্স দেখতে Show All চাপো।</p></div><button class="show-all-btn" id="allCoursesToggle" type="button" aria-expanded="false">Show All ↓</button></div>
+      <div class="section-head"><div><h2>কোর্সসমূহ</h2><p>জনপ্রিয় ও প্রয়োজনীয় কোর্সগুলো আগে সাজানো হয়েছে।</p></div><button class="show-all-btn" id="allCoursesToggle" type="button" aria-expanded="false">Show All ↓</button></div>
 
       <div class="course-grid" id="courseGrid" aria-live="polite"><div class="empty"><strong>কোর্স যোগ করা হচ্ছে</strong>শিগগিরই এখানে নির্বাচিত কোর্সগুলো দেখা যাবে।</div></div>
       <p class="section-note">কোর্সের মূল্য, অফার ও বিস্তারিত পরিবর্তিত হতে পারে। ভর্তি হওয়ার আগে মূল প্ল্যাটফর্মে যাচাই করে নাও।</p>
@@ -180,7 +180,7 @@
 </div>
 <script>
 const grid=document.getElementById('courseGrid'),search=document.getElementById('search'),sort=document.getElementById('sort'),chips=document.getElementById('categories'),clearFilters=document.getElementById('clearFilters');
-let courses=[],active='all',topExpanded=false,allExpanded=false;
+let courses=[],active='all',allExpanded=false;
 let promoCourse=null;
 function openPromoModal(course){
  promoCourse=course;
@@ -241,6 +241,7 @@ function render(){
  if(sort.value==='popular')list.sort((a,b)=>(Number(b.clicks||b.popularity||0)-Number(a.clicks||a.popularity||0)));
  if(sort.value==='price-low')list.sort((a,b)=>numericPrice(a.price)-numericPrice(b.price));
  if(sort.value==='featured')list.sort((a,b)=>Number(Boolean(b.featured))-Number(Boolean(a.featured)));
+ list.sort((a,b)=>Number(b.segment==='top-selling')-Number(a.segment==='top-selling'));
  document.getElementById('courseCount').textContent=bn(courses.length);
  document.getElementById('categoryCount').textContent=bn(new Set(courses.map(c=>c.category).filter(Boolean)).size);
  const bountyGrid=document.getElementById('bountyGrid');
@@ -248,17 +249,6 @@ function render(){
  bountyGrid.innerHTML='';
  bountyList.forEach(c=>bountyGrid.append(makeCourseCard(c)));
  document.getElementById('bounty-courses').hidden=bountyList.length===0;
- const topGrid=document.getElementById('topSellingGrid');
- const topSection=document.getElementById('top-selling');
- const topList=courses.filter(c=>c.segment==='top-selling'&&[c.title,c.description,c.category,...(c.tags||[])].join(' ').toLowerCase().includes(q));
- topGrid.innerHTML='';
- const visibleTop=topExpanded?topList:topList.slice(0,2);
- visibleTop.forEach(c=>topGrid.append(makeCourseCard(c)));
- topSection.hidden=topList.length===0;
- const topToggle=document.getElementById('topSellingToggle');
- topToggle.hidden=topList.length<=2;
- topToggle.textContent=topExpanded?'Close ↑':'Show All ↓';
- topToggle.setAttribute('aria-expanded',String(topExpanded));
  grid.innerHTML='';
  const visibleAll=allExpanded?list:list.slice(0,2);
  const allToggle=document.getElementById('allCoursesToggle');
@@ -272,10 +262,9 @@ function categories(){
  const values=['all',...new Set(courses.map(c=>c.category).filter(Boolean))];chips.innerHTML='';
  values.forEach((v,i)=>{const b=document.createElement('button');b.type='button';b.className='chip'+(active===v?' active':'');b.dataset.category=v;b.textContent=i===0?'সব কোর্স':v;b.addEventListener('click',()=>{active=v;categories();render();});chips.append(b);});
 }
-document.getElementById('topSellingToggle').addEventListener('click',()=>{topExpanded=!topExpanded;render();});
 document.getElementById('allCoursesToggle').addEventListener('click',()=>{allExpanded=!allExpanded;render();});
-search.addEventListener('input',()=>{topExpanded=false;allExpanded=false;render();});sort.addEventListener('change',render);
-clearFilters.addEventListener('click',()=>{search.value='';sort.value='featured';active='all';topExpanded=false;allExpanded=false;categories();render();});
+search.addEventListener('input',()=>{allExpanded=false;render();});sort.addEventListener('change',render);
+clearFilters.addEventListener('click',()=>{search.value='';sort.value='featured';active='all';allExpanded=false;categories();render();});
 document.getElementById('year').textContent=new Date().getFullYear();
 fetch('./courses.json').then(r=>{if(!r.ok)throw Error('Course data unavailable');return r.json();}).then(data=>{courses=Array.isArray(data)?data:[];categories();render();}).catch(()=>{grid.innerHTML='<div class="empty"><strong>কোর্স লোড করা যায়নি</strong>পরে আবার চেষ্টা করো।</div>';});
 </script>
