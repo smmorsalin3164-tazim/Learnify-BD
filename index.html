@@ -143,7 +143,19 @@
       .enroll{min-height:38px;padding:8px 7px;font-size:11px}
       .show-all-btn{font-size:12px;padding:8px 12px}
     }
-\n  </style>
+\n  
+    /* Final course card order: image, class, description, action, price */
+    .course{display:flex;flex-direction:column;}
+    .course-art{width:100%;height:180px;min-height:180px;}
+    .course-body{display:flex;flex-direction:column;align-items:stretch;padding:16px;}
+    .course-class-tag{order:0;margin:0 0 8px;}
+    .course h3{order:1;margin:0 0 7px;}
+    .course p{order:2;margin:0 0 14px;min-height:0;display:block;}
+    .course-foot{order:3;display:flex;flex-direction:column;align-items:stretch;gap:9px;border-top:0;padding-top:0;margin-top:auto;}
+    .course-foot .enroll{order:0;width:100%;min-height:44px;text-align:center;white-space:normal;}
+    .course-foot .price{order:1;text-align:center;font-size:15px;padding-top:2px;}
+    @media(max-width:760px){.course{display:flex;flex-direction:column;min-height:0;}.course-art{height:165px;min-height:165px;width:100%;}.course-body{padding:13px;}.course h3{font-size:17px;}.course p{font-size:13px;line-height:1.5;margin-bottom:12px;}.course-foot{flex-direction:column;align-items:stretch;}.course-foot .enroll{width:100%;}.course-foot .price{text-align:center;font-size:14px;}}
+  </style>
 </head>
 <body>
 <header><div class="wrap nav"><a class="logo" href="#home" aria-label="Learnify BD home">learnify<span>.</span>bd</a><nav class="navlinks" aria-label="প্রধান নেভিগেশন"><a href="#home">হোম</a><a href="#courses">সব কোর্স</a><a href="#categories">ক্যাটাগরি</a><a href="#about">আমাদের সম্পর্কে</a><a href="#faq">FAQ</a><a href="#contact">যোগাযোগ</a></nav><a class="nav-cta" href="#courses">কোর্স খুঁজুন ↗</a></div></header>
@@ -257,7 +269,7 @@ function makeCourseCard(c){
  const foot=document.createElement('div');foot.className='course-foot';const price=document.createElement('span');price.className='price';price.textContent=c.price||'বিস্তারিত দেখুন';
  const courseKey=c.id||c.slug||c.title||'';const a=document.createElement(c.promoCode?'button':'a');a.className='enroll';if(c.promoCode){a.type='button';a.classList.add('promo-enroll');a.textContent='প্রোমো কোড দেখুন ↗';a.addEventListener('click',()=>openPromoModal(c));}else{a.textContent=c.segment==='bounty'?'ফ্রি লাইভ ক্লাসে এনরোল করো ↗':'কোর্সে ভর্তি হও ↗';a.href=(c.affiliateUrl&&courseKey)?'/api/go/'+encodeURIComponent(courseKey):'#';a.target='_blank';a.rel='sponsored noopener noreferrer';}
  if(!c.affiliateUrl){a.removeAttribute('target');a.textContent='শিগগিরই আসছে';a.style.opacity='.55';a.style.pointerEvents='none';}
- foot.append(price,a);body.append(classTag,meta,h,p,foot);el.append(art,body);return el;
+ foot.append(a,price);body.append(classTag,h,p,foot);el.append(art,body);return el;
 }
 function render(){
  const q=search.value.trim().toLowerCase();
