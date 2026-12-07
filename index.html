@@ -233,7 +233,7 @@ const CATEGORY_OPTIONS=['SSC','HSC','Class 9','Class 10','Class 8','Class 7','Cl
 const STREAM_OPTIONS=[['all','সব বিভাগ'],['science','বিজ্ঞান'],['humanities','মানবিক'],['business','ব্যবসায় শিক্ষা']];
 function courseLevel(c){const id=String(c.id||'');if(id.startsWith('pcmb-')||c.category==='HSC')return 'HSC';if(id.startsWith('ssc29-')||id.startsWith('ssc-27-')||['11-subject-preparation-science-class-9-10','11-subject-preparation-class-10','6-subject-preparation-class-10','online-batch-2026-spoken-english-junior-bundle'].includes(id))return 'SSC';if(id.includes('class-8-'))return 'Class 8';if(id.includes('class-7-'))return 'Class 7';if(id.includes('class-6-'))return 'Class 6';return 'অন্যান্য';}
 function courseSearchText(c){return [c.title,c.description,c.groupTitle,c.category,...(c.tags||[])].join(' ').toLowerCase();}
-function courseStream(c){const s=courseSearchText(c);if(/মানবিক|humanities/.test(s))return 'humanities';if(/ব্যবসায় শিক্ষা|ব্যবসায় শিক্ষা|business/.test(s))return 'business';if(/বিজ্ঞান|science/.test(s))return 'science';return 'other';}
+function courseStream(c){if(['science','humanities','business','all'].includes(c.stream))return c.stream;const s=courseSearchText(c);if(/মানবিক|humanities/.test(s))return 'humanities';if(/ব্যবসায় শিক্ষা|ব্যবসায় শিক্ষা|business/.test(s))return 'business';if(/বিজ্ঞান|science/.test(s))return 'science';return 'all';}
 function matchesLevel(c){const level=courseLevel(c),s=courseSearchText(c);if(active==='all')return true;if(active==='Class 9')return level==='SSC'&&/(ক্লাস ৯|৯ম শ্রেণি|নবম শ্রেণি|class 9)/i.test(s);if(active==='Class 10')return level==='SSC'&&/(ক্লাস ১০|১০ম শ্রেণি|দশম শ্রেণি|class 10)/i.test(s);return level===active;}
 let promoCourse=null;
 function openPromoModal(course){
@@ -289,7 +289,7 @@ function makeCourseCard(c){
 }
 function render(){
  const q=search.value.trim().toLowerCase();
- let list=courses.filter(c=>c.segment!=='bounty'&&matchesLevel(c)&&(active!=='SSC'||activeStream==='all'||courseStream(c)===activeStream)&&courseSearchText(c).includes(q));
+ let list=courses.filter(c=>c.segment!=='bounty'&&matchesLevel(c)&&(active!=='SSC'||activeStream==='all'||courseStream(c)===activeStream||courseStream(c)==='all')&&courseSearchText(c).includes(q));
  if(sort.value==='name')list.sort((a,b)=>(a.title||'').localeCompare(b.title||''));
  if(sort.value==='newest')list.sort((a,b)=>(b.createdAt||'').localeCompare(a.createdAt||''));
  if(sort.value==='popular')list.sort((a,b)=>(Number(b.clicks||b.popularity||0)-Number(a.clicks||a.popularity||0)));
