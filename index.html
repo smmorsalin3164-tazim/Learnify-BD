@@ -177,7 +177,7 @@
     <div class="stats" aria-label="Learnify BD statistics"><div class="stat"><strong id="courseCount">০</strong><span>কোর্সের সংগ্রহ</span></div><div class="stat"><strong id="categoryCount">০</strong><span>ক্যাটাগরি</span></div><div class="stat"><strong>২৪/৭</strong><span>যেকোনো সময় ব্রাউজ</span></div></div>
     
     <section id="course-discovery" class="course-discovery">
-      <div class="discovery-title"><div><h2>কোর্স খুঁজুন</h2><p>নাম, বিষয় বা ক্যাটাগরি লিখে সহজেই খুঁজে নাও।</p></div></div>
+      <div class="discovery-title"><div><h2>তোমার একাডেমিক সেগমেন্ট বেছে নাও</h2><p>শ্রেণি বা পরীক্ষার বিভাগ নির্বাচন করলে সেই অনুযায়ী কোর্সগুলো দেখাবে।</p></div></div>
             <div class="tools"><label class="searchbox"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="কোর্সের নাম বা বিষয় লিখে খুঁজুন..." aria-label="কোর্স খুঁজুন"></label><select id="sort" aria-label="কোর্স সাজান"><option value="featured">Featured first</option><option value="newest">নতুন আগে</option><option value="popular">জনপ্রিয় আগে</option><option value="price-low">দাম: কম থেকে বেশি</option><option value="price-high">দাম: বেশি থেকে কম</option><option value="name">নাম অনুযায়ী</option></select></div>
       <div class="filter-row"><div class="chips" id="categories" aria-label="ক্যাটাগরি ফিল্টার"><button class="chip active" data-category="all" type="button">সব কোর্স</button></div><button class="clear-btn" id="clearFilters" type="button">ফিল্টার মুছুন ↺</button></div>
       <div class="stream-filter-row" id="streamFilterRow" hidden><span class="stream-filter-label">বিভাগ:</span><div class="chips" id="streamCategories" aria-label="SSC বিভাগ"></div></div>
@@ -228,13 +228,13 @@
 </div>
 <script>
 const grid=document.getElementById('courseGrid'),search=document.getElementById('search'),sort=document.getElementById('sort'),chips=document.getElementById('categories'),clearFilters=document.getElementById('clearFilters');
-let courses=[],active='SSC',activeStream='all',allExpanded=false;
-const CATEGORY_OPTIONS=['SSC','HSC','Class 9','Class 10','Class 8','Class 7','Class 6','অন্যান্য'];
+let courses=[],active='সব কোর্স',activeStream='all',allExpanded=false;
+const CATEGORY_OPTIONS=['সব কোর্স','Class 6–8','Class 9–10','SSC','HSC','অন্যান্য'];
 const STREAM_OPTIONS=[['all','সব বিভাগ'],['science','বিজ্ঞান'],['humanities','মানবিক'],['business','ব্যবসায় শিক্ষা']];
-function courseLevel(c){const id=String(c.id||'');if(id.startsWith('pcmb-')||c.category==='HSC')return 'HSC';if(id.startsWith('ssc29-')||id.startsWith('ssc-27-')||['11-subject-preparation-science-class-9-10','11-subject-preparation-class-10','6-subject-preparation-class-10','online-batch-2026-spoken-english-junior-bundle'].includes(id))return 'SSC';if(id.includes('class-8-'))return 'Class 8';if(id.includes('class-7-'))return 'Class 7';if(id.includes('class-6-'))return 'Class 6';return 'অন্যান্য';}
+function courseLevel(c){const id=String(c.id||'');if(id.startsWith('pcmb-')||c.category==='HSC')return 'HSC';if(/^class-[678]-/.test(id))return 'Class 6–8';if(id.startsWith('ssc29-'))return 'Class 9–10';if(id.startsWith('ssc-27-')||['11-subject-preparation-science-class-9-10','11-subject-preparation-class-10','6-subject-preparation-class-10'].includes(id))return 'SSC';return 'অন্যান্য';}
 function courseSearchText(c){return [c.title,c.description,c.groupTitle,c.category,...(c.tags||[])].join(' ').toLowerCase();}
 function courseStream(c){if(['science','humanities','business','all'].includes(c.stream))return c.stream;const s=courseSearchText(c);if(/মানবিক|humanities/.test(s))return 'humanities';if(/ব্যবসায় শিক্ষা|ব্যবসায় শিক্ষা|business/.test(s))return 'business';if(/বিজ্ঞান|science/.test(s))return 'science';return 'all';}
-function matchesLevel(c){const level=courseLevel(c),s=courseSearchText(c);if(active==='all')return true;if(active==='Class 9')return level==='SSC'&&/(ক্লাস ৯|৯ম শ্রেণি|নবম শ্রেণি|class 9)/i.test(s);if(active==='Class 10')return level==='SSC'&&/(ক্লাস ১০|১০ম শ্রেণি|দশম শ্রেণি|class 10)/i.test(s);return level===active;}
+function matchesLevel(c){return active==='সব কোর্স'||courseLevel(c)===active;}
 let promoCourse=null;
 function openPromoModal(course){
  promoCourse=course;
@@ -289,7 +289,7 @@ function makeCourseCard(c){
 }
 function render(){
  const q=search.value.trim().toLowerCase();
- let list=courses.filter(c=>c.segment!=='bounty'&&matchesLevel(c)&&(active!=='SSC'||activeStream==='all'||courseStream(c)===activeStream||courseStream(c)==='all')&&courseSearchText(c).includes(q));
+ let list=courses.filter(c=>c.segment!=='bounty'&&matchesLevel(c)&&(!['SSC','Class 9–10'].includes(active)||activeStream==='all'||courseStream(c)===activeStream||courseStream(c)==='all')&&courseSearchText(c).includes(q));
  if(sort.value==='name')list.sort((a,b)=>(a.title||'').localeCompare(b.title||''));
  if(sort.value==='newest')list.sort((a,b)=>(b.createdAt||'').localeCompare(a.createdAt||''));
  if(sort.value==='popular')list.sort((a,b)=>(Number(b.clicks||b.popularity||0)-Number(a.clicks||a.popularity||0)));
@@ -298,16 +298,16 @@ function render(){
  if(sort.value==='featured')list.sort((a,b)=>Number(Boolean(b.featured))-Number(Boolean(a.featured)));
  list.sort((a,b)=>Number(b.segment==='top-selling')-Number(a.segment==='top-selling'));
  document.getElementById('courseCount').textContent=bn(courses.length);
- document.getElementById('categoryCount').textContent=bn(CATEGORY_OPTIONS.length);
+ document.getElementById('categoryCount').textContent=bn(CATEGORY_OPTIONS.length-2);
  const bountyGrid=document.getElementById('bountyGrid');
  const bountyList=courses.filter(c=>c.segment==='bounty');
  bountyGrid.innerHTML='';
  bountyList.forEach(c=>bountyGrid.append(makeCourseCard(c)));
  document.getElementById('bounty-courses').hidden=bountyList.length===0;
  grid.innerHTML='';
- const visibleAll=(active==='all'&&!allExpanded)?list.slice(0,2):list;
+ const visibleAll=(active==='সব কোর্স'&&!allExpanded)?list.slice(0,2):list;
  const allToggle=document.getElementById('allCoursesToggle');
- allToggle.hidden=active!=='all'||list.length<=2;
+ allToggle.hidden=active!=='সব কোর্স'||list.length<=2;
  allToggle.textContent=allExpanded?'Close ↑':'Show All ↓';
  allToggle.setAttribute('aria-expanded',String(allExpanded));
  if(!list.length){grid.innerHTML='<div class="empty"><strong>'+(courses.length?'কোনো কোর্স পাওয়া যায়নি':'কোর্স যোগ করা হচ্ছে')+'</strong>'+(courses.length?'অন্য নামে খুঁজে দেখো অথবা ফিল্টার পরিবর্তন করো।':'শিগগিরই এখানে নির্বাচিত কোর্সগুলো দেখা যাবে।')+'</div>';return;}
@@ -324,12 +324,12 @@ function categories(){
 }
 function streamCategories(){
  const row=document.getElementById('streamFilterRow'),target=document.getElementById('streamCategories');
- row.hidden=active!=='SSC';target.innerHTML='';
+ row.hidden=!['SSC','Class 9–10'].includes(active);target.innerHTML='';
  STREAM_OPTIONS.forEach(([value,label])=>{const b=document.createElement('button');b.type='button';b.className='stream-chip'+(activeStream===value?' active':'');b.textContent=label;b.addEventListener('click',()=>{activeStream=value;allExpanded=false;streamCategories();render();});target.append(b);});
 }
 document.getElementById('allCoursesToggle').addEventListener('click',()=>{allExpanded=!allExpanded;render();});
 search.addEventListener('input',()=>{allExpanded=false;render();});sort.addEventListener('change',render);
-clearFilters.addEventListener('click',()=>{search.value='';sort.value='featured';active='SSC';activeStream='all';allExpanded=false;categories();streamCategories();render();});
+clearFilters.addEventListener('click',()=>{search.value='';sort.value='featured';active='সব কোর্স';activeStream='all';allExpanded=false;categories();streamCategories();render();});
 document.getElementById('year').textContent=new Date().getFullYear();
 fetch('./courses.json').then(r=>{if(!r.ok)throw Error('Course data unavailable');return r.json();}).then(data=>{courses=Array.isArray(data)?data:[];categories();streamCategories();render();}).catch(()=>{grid.innerHTML='<div class="empty"><strong>কোর্স লোড করা যায়নি</strong>পরে আবার চেষ্টা করো।</div>';});
 </script>
