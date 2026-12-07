@@ -19,7 +19,8 @@
     "isNew": false,
     "createdAt": "2026-12-06",
     "affiliateUrl": "https://10ms.io/9Xb1tw",
-    "promoCode": "ob2sci28"
+    "promoCode": "ob2sci28",
+    "stream": "science"
   },
   {
     "id": "11-subject-preparation-class-10",
@@ -39,7 +40,8 @@
     "isNew": false,
     "createdAt": "2026-12-06",
     "affiliateUrl": "https://10ms.io/3Xb1pa",
-    "promoCode": "ob1sci28"
+    "promoCode": "ob1sci28",
+    "stream": "all"
   },
   {
     "id": "6-subject-preparation-class-10",
@@ -59,7 +61,8 @@
     "isNew": false,
     "createdAt": "2026-12-06",
     "affiliateUrl": "https://10ms.io/DXb1hw",
-    "promoCode": "obsci28"
+    "promoCode": "obsci28",
+    "stream": "all"
   },
   {
     "id": "class-8-annual-scholarship-exam-preparation-2026",
@@ -180,7 +183,8 @@
     "isNew": false,
     "createdAt": "2026-12-06",
     "affiliateUrl": "https://10ms.io/hXb0Ll",
-    "promoCode": ""
+    "promoCode": "",
+    "stream": "science"
   },
   {
     "id": "ssc-27-science-bei-smp",
@@ -201,7 +205,8 @@
     "isNew": false,
     "createdAt": "2026-12-06",
     "affiliateUrl": "https://10ms.io/qXb0JP",
-    "promoCode": ""
+    "promoCode": "",
+    "stream": "science"
   },
   {
     "id": "free-live-class-class-6-9",
@@ -303,7 +308,8 @@
     "isNew": true,
     "createdAt": "2026-12-06",
     "affiliateUrl": "https://10ms.io/CXb6bc",
-    "promoCode": "ob2full29"
+    "promoCode": "ob2full29",
+    "stream": "science"
   },
   {
     "id": "ssc29-science-5-subject-2year",
@@ -323,7 +329,8 @@
     "isNew": true,
     "createdAt": "2026-12-06",
     "affiliateUrl": "https://10ms.io/JXb6mw",
-    "promoCode": "ob2pchb29"
+    "promoCode": "ob2pchb29",
+    "stream": "science"
   },
   {
     "id": "ssc29-science-5-subject-12month",
@@ -343,7 +350,8 @@
     "isNew": true,
     "createdAt": "2026-12-06",
     "affiliateUrl": "https://10ms.io/LXb6W0",
-    "promoCode": "ob1pchb29"
+    "promoCode": "ob1pchb29",
+    "stream": "science"
   },
   {
     "id": "ssc29-science-5-subject-6month",
@@ -363,7 +371,8 @@
     "isNew": true,
     "createdAt": "2026-12-06",
     "affiliateUrl": "https://10ms.io/HXb6YQ",
-    "promoCode": "9ob129"
+    "promoCode": "9ob129",
+    "stream": "science"
   },
   {
     "id": "pcmb-cycle-1-4-bei",
@@ -483,7 +492,8 @@
     "isNew": true,
     "createdAt": "2026-12-06",
     "affiliateUrl": "https://10ms.io/aXnwwq",
-    "promoCode": "ob2hum29"
+    "promoCode": "ob2hum29",
+    "stream": "humanities"
   },
   {
     "id": "ssc29-humanities-5-subject-2year",
@@ -503,7 +513,8 @@
     "isNew": true,
     "createdAt": "2026-12-06",
     "affiliateUrl": "https://10ms.io/lXnwtM",
-    "promoCode": "ob1hum29"
+    "promoCode": "ob1hum29",
+    "stream": "humanities"
   },
   {
     "id": "ssc29-humanities-5-subject-12month",
@@ -523,7 +534,8 @@
     "isNew": true,
     "createdAt": "2026-12-06",
     "affiliateUrl": "https://10ms.io/bXnwoO",
-    "promoCode": "obhum29"
+    "promoCode": "obhum29",
+    "stream": "humanities"
   },
   {
     "id": "ssc29-humanities-5-subject-6month",
@@ -543,7 +555,8 @@
     "isNew": true,
     "createdAt": "2026-12-06",
     "affiliateUrl": "https://10ms.io/1Xnwd8",
-    "promoCode": "ob9hum29"
+    "promoCode": "ob9hum29",
+    "stream": "humanities"
   },
   {
     "id": "class-7-online-batch-2027",
@@ -603,7 +616,8 @@
     "isNew": true,
     "createdAt": "2026-12-06",
     "affiliateUrl": "https://10ms.io/fXnwJd",
-    "promoCode": "ob2bus29"
+    "promoCode": "ob2bus29",
+    "stream": "business"
   },
   {
     "id": "ssc29-business-4-subject-2year",
@@ -623,7 +637,8 @@
     "isNew": true,
     "createdAt": "2026-12-06",
     "affiliateUrl": "https://10ms.io/xXnwKh",
-    "promoCode": "obbus29"
+    "promoCode": "obbus29",
+    "stream": "business"
   },
   {
     "id": "ssc29-business-4-subject-12month",
@@ -643,7 +658,8 @@
     "isNew": true,
     "createdAt": "2026-12-06",
     "affiliateUrl": "https://10ms.io/sXnwX8",
-    "promoCode": "ob1bus29"
+    "promoCode": "ob1bus29",
+    "stream": "business"
   },
   {
     "id": "ssc29-business-4-subject-6month",
@@ -663,6 +679,7 @@
     "isNew": true,
     "createdAt": "2026-12-06",
     "affiliateUrl": "https://10ms.io/IXnwCb",
-    "promoCode": "ob6bus27"
+    "promoCode": "ob6bus27",
+    "stream": "business"
   }
 ]
